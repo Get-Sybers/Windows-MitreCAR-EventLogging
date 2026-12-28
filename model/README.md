@@ -6,7 +6,7 @@ one against the other before rendering anything.
 
 | Path | Role | Edit? |
 |---|---|---|
-| `sources/car/` | git submodule — the MITRE CAR data model (`Get-Sybers/car` @ `1b922fe…`): `data_model/*.yaml` are the objects, actions and property sets; `sensors/*.yaml` the sensor cards | never — bump the pin |
+| `sources/car/` | git submodule — the MITRE CAR data model (`mitre-attack/car` @ `1b922fe…`): `data_model/*.yaml` are the objects, actions and property sets; `sensors/*.yaml` the sensor cards | never — bump the pin |
 | `sources/byakugan/PIN.yaml` | the Byakugan commit behind the vendored files, and what each file is | on a pin bump |
 | `sources/byakugan/car-vocab.json` | `byakugan car-vocab` output at the pin — the canonical `{object: [actions]}` vocabulary | never — re-vendor |
 | `sources/byakugan/car-actions.schema.json` | `model/schema/vocab/car-actions.schema.json` at the pin — the 13 objects + the 3 promoted objects | never — re-vendor |

@@ -17,16 +17,17 @@ jobs:
     name: pinned model ⇄ registry ⇄ generated outputs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true          # model/sources/car at its pinned commit
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Install
-        run: python -m pip install --quiet pyyaml pytest
+        run: |
+          python -m pip install --quiet --require-hashes --only-binary :all: -r requirements-ci.txt
 
       - name: Submodule is at the commit PIN.yaml records
         run: |

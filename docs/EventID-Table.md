@@ -2,7 +2,7 @@
 
 > **GENERATED** by `python tools/carmodel.py generate` from the pinned model — do not edit by hand; edit `model/eventids.yaml` / `model/templates.yaml` or bump a pin and regenerate. `python tools/carmodel.py check` (CI) fails on drift.
 >
-> Pins — MITRE CAR data model: [`1b922fe1527d`](https://github.com/Get-Sybers/car/tree/1b922fe1527d956e222a99473472e594f10f610b) (`model/sources/car`, git submodule); Byakugan (schema source): [`8e151977a05d`](https://github.com/Get-Sybers/Byakugan/tree/8e151977a05d607b87ef852617058ee23967a6e0) (`model/sources/byakugan/PIN.yaml`).
+> Pins — MITRE CAR data model: [`1b922fe1527d`](https://github.com/mitre-attack/car/tree/1b922fe1527d956e222a99473472e594f10f610b) (`model/sources/car`, git submodule); Byakugan (schema source): [`8e151977a05d`](https://github.com/Get-Sybers/Byakugan/tree/8e151977a05d607b87ef852617058ee23967a6e0) (`model/sources/byakugan/PIN.yaml`).
 
 ## 1. At a glance
 

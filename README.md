@@ -65,7 +65,7 @@ user_account — no CAR field sets yet) and 9000–9099 for sensor self-events.
 
 | What | Where | Pin |
 |---|---|---|
-| MITRE CAR data model — objects, actions, property sets, sensor cards | `model/sources/car` (git submodule of `Get-Sybers/car`) | `1b922fe1527d956e222a99473472e594f10f610b` |
+| MITRE CAR data model — objects, actions, property sets, sensor cards | `model/sources/car` (git submodule of `mitre-attack/car`) | `1b922fe1527d956e222a99473472e594f10f610b` |
 | Canonical action vocabulary (`byakugan car-vocab`), the `model/schema` vocabulary, the ATT&CK data components behind the overlay actions, reviewed Windows-event bindings | `model/sources/byakugan/` (vendored, byte-checked in CI) | Byakugan `8e151977a05d607b87ef852617058ee23967a6e0` |
 
 Byakugan is a **schema source only**: nothing here integrates with its pipeline, stores, projection,
@@ -93,7 +93,7 @@ tests/test_model.py                   unit tests (unittest / pytest)
 
 ```sh
 git submodule update --init model/sources/car
-python -m pip install pyyaml
+python -m pip install --require-hashes -r requirements-ci.txt
 python tools/carmodel.py check          # what CI runs
 python tools/carmodel.py generate       # after editing eventids.yaml / templates.yaml
 python -m unittest discover -s tests

@@ -3,7 +3,7 @@
   "schema_version": 1,
   "pins": {
     "car": {
-      "url": "https://github.com/Get-Sybers/car.git",
+      "url": "https://github.com/mitre-attack/car.git",
       "commit": "1b922fe1527d956e222a99473472e594f10f610b",
       "path": "model/sources/car"
     },
