@@ -15,7 +15,7 @@ committed: "2026-10-21T05:27:11+10:30"
 car_submodule:
   # Byakugan's own `model/sources/car` pin. This repository's `model/sources/car` submodule is
   # pinned to the SAME commit, so both projects read one CAR data model.
-  url: https://github.com/Get-Sybers/car.git
+  url: https://github.com/mitre-attack/car.git
   commit: 1b922fe1527d956e222a99473472e594f10f610b
 
 files:

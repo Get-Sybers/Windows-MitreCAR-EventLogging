@@ -11,7 +11,7 @@ and stages an installable set under dist\.
 
 Needs: Windows 10/11 SDK (mc.exe, rc.exe), MSVC (link.exe), .NET SDK 6+ with the .NET Framework 4.8
 targeting pack (Visual Studio or Build Tools install both). Nothing is downloaded by this script
-except the writer's NuGet packages during restore.
+except the writer's NuGet packages during restore, as packages.lock.json names them.
 #>
 [CmdletBinding()]
 param(
@@ -27,7 +27,7 @@ if (-not $SkipManifest) {
     & "$PSScriptRoot\Build-Manifest.ps1" -OutDir (Join-Path $Root 'build')
 }
 if (-not $SkipWriter) {
-    & dotnet build (Join-Path $Root 'src\GetSybersMitreCar.Writer') -c Release -nologo
+    & dotnet build (Join-Path $Root 'src\GetSybersMitreCar.Writer') -c Release -nologo -p:RestoreLockedMode=true
     if ($LASTEXITCODE) { throw "dotnet build failed ($LASTEXITCODE)" }
 }
 

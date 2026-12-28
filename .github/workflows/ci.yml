@@ -17,16 +17,17 @@ jobs:
     name: pinned model ⇄ registry ⇄ generated outputs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true          # model/sources/car at its pinned commit
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Install
-        run: python -m pip install --quiet pyyaml pytest
+        run: |
+          python -m pip install --quiet --require-hashes --only-binary :all: -r requirements-ci.txt
 
       - name: Submodule is at the commit PIN.yaml records
         run: |
@@ -40,9 +41,9 @@ jobs:
           set -euo pipefail
           commit=$(python -c "import yaml;print(yaml.safe_load(open('model/sources/byakugan/PIN.yaml'))['commit'])")
           raw="https://raw.githubusercontent.com/Get-Sybers/Byakugan/$commit"
-          curl -sSfL "$raw/model/schema/vocab/car-actions.schema.json"                        -o /tmp/car-actions.schema.json
-          curl -sSfL "$raw/model/schema/matched-evidences.yaml"                              -o /tmp/matched-evidences.yaml
-          curl -sSfL "$raw/model/sources/attack-datasources/attack_data_sources_objects.yaml" -o /tmp/attack_data_sources_objects.yaml
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 "$raw/model/schema/vocab/car-actions.schema.json"                        -o /tmp/car-actions.schema.json
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 "$raw/model/schema/matched-evidences.yaml"                              -o /tmp/matched-evidences.yaml
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 "$raw/model/sources/attack-datasources/attack_data_sources_objects.yaml" -o /tmp/attack_data_sources_objects.yaml
           cmp /tmp/car-actions.schema.json         model/sources/byakugan/car-actions.schema.json
           cmp /tmp/matched-evidences.yaml          model/sources/byakugan/matched-evidences.yaml
           cmp /tmp/attack_data_sources_objects.yaml model/sources/byakugan/attack_data_sources_objects.yaml
@@ -54,7 +55,7 @@ jobs:
           raw="https://raw.githubusercontent.com/Get-Sybers/Byakugan/$commit/model/car/objects"
           mkdir -p /tmp/car-objects
           for o in $(python -c "import json;print(' '.join(sorted(json.load(open('model/sources/byakugan/car-vocab.json')))))"); do
-            curl -sSfL "$raw/$o.yml" -o "/tmp/car-objects/$o.yml"
+            curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 "$raw/$o.yml" -o "/tmp/car-objects/$o.yml"
           done
           python - <<'PY'
           import json, yaml, glob, os, sys
